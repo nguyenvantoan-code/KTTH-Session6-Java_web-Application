@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="header(title)">
+  <header style="background-color: #e9ecef; padding: 20px;">
+    <h1 th:text="${title}">Tiêu đề</h1>
+    <nav>
+      <a th:href="@{/books}">Danh sách sách</a>
+    </nav>
+    <hr>
+  </header>
+</div>
+</body>
+</html>

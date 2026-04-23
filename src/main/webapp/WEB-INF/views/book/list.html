@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách sách</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    .high-price {
+      background-color: #fff3cd;
+      color: #b02a37;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div th:replace="templates/header :: header('Danh sách sách')"></div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Tên sách</th>
+    <th>Tác giả</th>
+    <th>Thể loại</th>
+    <th>Giá</th>
+    <th>Chi tiết</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="book : ${books}"
+      th:classappend="${book.price >= 300000} ? 'high-price' : ''">
+    <td th:text="${book.id}"></td>
+    <td th:text="${book.title}"></td>
+    <td th:text="${book.author}"></td>
+    <td th:text="${book.category}"></td>
+    <td th:text="${book.price}"></td>
+    <td>
+      <a th:href="@{/books/{id}(id=${book.id})}">Xem chi tiết</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<div th:replace="templates/footer :: footer"></div>
+
+</body>
+</html>
